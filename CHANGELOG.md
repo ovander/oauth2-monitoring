@@ -15,6 +15,9 @@ All notable changes to the Socrate monitoring console are documented here. Forma
   behaviour change.
 - The Socrate env template also lists `ACR_VALUES_MODE` (Socrate v1.16.2), commented out at its
   default `off`, as go-oauth2's copy does. No behaviour change.
+- `CLAUDE.md`: code navigation and review with Graphify (which tool when, checking a result's
+  commit, impact and callers before a change, tests to run, verdicts on its pull request findings),
+  as in the other Socrate repositories.
 
 ## [1.3.0] - 2026-11-26
 
