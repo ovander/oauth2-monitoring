@@ -6,6 +6,13 @@ All notable changes to the Socrate monitoring console are documented here. Forma
 
 ## [Unreleased]
 
+### Security
+
+- **The BFF is built with Go 1.27.5** (`go 1.27.5` in `bff/go.mod`, `golang:1.27.5-alpine`). Go
+  1.27.5 fixes standard-library vulnerabilities in `net/http`, `mime`, `mime/multipart` and
+  `encoding/json`, which the BFF, an HTTP server and proxy, links: rebuild and redeploy. No code
+  change.
+
 ### Documentation
 
 - **The Socrate env template lists every opt-in control.** `deploy/env/socrate.env.example` gains
