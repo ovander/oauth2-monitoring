@@ -1,0 +1,51 @@
+# Dependabot keeps the SPA's npm packages, the BFF's Go modules and the workflow actions current,
+# as in ovander/go-oauth2. Security updates are opened as soon as an advisory is published (enable
+# "Dependabot security updates" in the repository settings); the version updates below are
+# batched weekly. Major updates come one by one, outside the groups.
+#
+# Not covered here: the Go toolchain. bff/go.mod's `go` line, CI and bff/Dockerfile's
+# golang image move together by hand (CI fails when they drift apart), so there is no `docker`
+# entry; the distroless runtime image carries no version tag to update.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      prefix-development: chore
+      include: scope
+    groups:
+      npm-production:
+        dependency-type: production
+        update-types: [minor, patch]
+      npm-development:
+        dependency-type: development
+        update-types: [minor, patch]
+
+  - package-ecosystem: gomod
+    directory: /bff
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      go-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]
