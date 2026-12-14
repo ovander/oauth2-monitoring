@@ -1,7 +1,9 @@
 # Dependabot keeps the SPA's npm packages, the BFF's Go modules and the workflow actions current,
 # as in ovander/go-oauth2. Security updates are opened as soon as an advisory is published (enable
 # "Dependabot security updates" in the repository settings); the version updates below are
-# batched weekly. Major updates come one by one, outside the groups.
+# batched weekly. Major updates come one by one, outside the groups, except for the packages that
+# must move together (vitest with @vitest/*, pinia with @pinia/*): their own groups take every
+# update, major included, so one pull request moves both sides of the peer dependency.
 #
 # Not covered here: the Go toolchain. bff/go.mod's `go` line, CI and bff/Dockerfile's
 # golang image move together by hand (CI fails when they drift apart), so there is no `docker`
@@ -19,12 +21,24 @@ updates:
       prefix-development: chore
       include: scope
     groups:
+      # Listed first: a dependency goes to the first group that matches it.
+      vitest:
+        patterns: ["vitest", "@vitest/*"]
+      pinia:
+        patterns: ["pinia", "@pinia/*"]
       npm-production:
         dependency-type: production
         update-types: [minor, patch]
       npm-development:
         dependency-type: development
         update-types: [minor, patch]
+    ignore:
+      # PrimeVue 5 is a migration (components, theming), not a version bump: it is planned and
+      # done by hand. Minor and patch updates still come.
+      - dependency-name: "primevue"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@primevue/*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: gomod
     directory: /bff
