@@ -6,14 +6,25 @@ All notable changes to the Socrate monitoring console are documented here. Forma
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-14
+
+Maintenance release: this week's dependency updates and Dependabot. **Deploy notes:** rebuild and
+redeploy the SPA and the BFF. No environment variable, Caddy or CSP change; works with any
+Socrate v1.x.
+
 ### Changed
+
+- **Dependencies.** The npm production group (chart.js 4.6.3, date-fns 4.4, primevue 4.5.5, vue
+  3.5.47, vue-chartjs 5.3.7) and development group (`@tailwindcss/vite` 4.3.5, `@vitejs/plugin-vue`
+  6.1.1, `@vue/test-utils` 2.6, `@vue/tsconfig` 0.9.1, vue-tsc 3.4.1 and others), jsdom 31.2 for the
+  tests; the BFF on backendkit 1.29.0 (additive releases: no change for this BFF) and pgx 5.13.0,
+  the driver of the Postgres session store (`BFF_SESSION_DSN`); CI on `actions/checkout`,
+  `setup-node` and `setup-go` v7 and `golangci-lint-action` v9.
 
 - Dependabot groups the packages that must move together, major versions included: vitest with
   `@vitest/*`, pinia with `@pinia/*`. Alone, a major bump of one side failed `npm ci` on the
   peer dependency. PrimeVue major versions are ignored until that migration is planned; its
   minor and patch updates still come.
-
-### Changed
 
 - Dependabot (`.github/dependabot.yml`) proposes the npm, BFF Go module (`bff/`) and GitHub
   Actions updates weekly, minor and patch updates grouped, as in ovander/go-oauth2. The console
