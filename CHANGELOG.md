@@ -8,6 +8,13 @@ All notable changes to the Socrate monitoring console are documented here. Forma
 
 ### Changed
 
+- Dependabot groups the packages that must move together, major versions included: vitest with
+  `@vitest/*`, pinia with `@pinia/*`. Alone, a major bump of one side failed `npm ci` on the
+  peer dependency. PrimeVue major versions are ignored until that migration is planned; its
+  minor and patch updates still come.
+
+### Changed
+
 - Dependabot (`.github/dependabot.yml`) proposes the npm, BFF Go module (`bff/`) and GitHub
   Actions updates weekly, minor and patch updates grouped, as in ovander/go-oauth2. The console
   had none, so its dependencies were only updated by hand. The Go toolchain stays a manual,
