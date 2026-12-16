@@ -8,6 +8,10 @@ All notable changes to the Socrate monitoring console are documented here. Forma
 
 ### Changed
 
+- **vitest 5 and `@vitest/coverage-v8` 5, together.** coverage-v8 pins the exact vitest version as a
+  peer, so Dependabot's vitest-only update (#92) failed `npm ci` with `ERESOLVE`. Test tooling only;
+  the same 104 tests pass and coverage is unchanged.
+
 - Dependabot holds major updates of TypeScript and `@types/node`, as it does for PrimeVue:
   TypeScript 7 breaks vue-tsc, and `@types/node` moves with the Node major the console runs on.
   Minor and patch updates still come.
