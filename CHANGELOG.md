@@ -6,7 +6,16 @@ All notable changes to the Socrate monitoring console are documented here. Forma
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-16
+
+Maintenance release: pinia 4, vite 8, vitest 5, and the BFF on backendkit v1.30.0 (logrus 1.10.2).
+**Deploy notes:** rebuild and redeploy the SPA and the BFF. No environment variable, Caddy or CSP
+change; works with any Socrate v1.x.
+
 ### Changed
+
+- **Dependencies.** pinia 4.1.0 (#93), vite 8.4.2 (#95, the build tool; the SPA is bundled by
+  Rolldown) and `@types/node` 24.19.5 (#99).
 
 - **The BFF is on backendkit v1.30.0** (from v1.29.0): no API change; its dependency minimums
   bring logrus 1.10.2 (from 1.9.3), `golang.org/x/sync` 0.25.0 and `golang.org/x/sys` 0.48.0 into
