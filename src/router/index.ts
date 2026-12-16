@@ -44,7 +44,9 @@ const router = createRouter({
   ]
 })
 
-router.beforeEach((to, _from, next) => {
+// The guard returns its decision (a path redirects, true proceeds) instead of calling
+// the `next()` callback, which vue-router 5 deprecates.
+router.beforeEach((to) => {
   const authStore = useAuthStore()
 
   log.debug(`navigating to "${String(to.name)}" | auth=${authStore.isAuthenticated} | roles=${JSON.stringify(authStore.user?.roles ?? [])}`)
@@ -53,7 +55,7 @@ router.beforeEach((to, _from, next) => {
   if (to.meta.requiresAuth) {
     if (!authStore.isAuthenticated) {
       log.debug('not authenticated — redirecting to /login')
-      return next('/login')
+      return '/login'
     }
 
     const userRoles = authStore.user?.roles ?? []
@@ -64,13 +66,13 @@ router.beforeEach((to, _from, next) => {
       log.debug(`admin check — userRoles=${JSON.stringify(userRoles)} pass=${authStore.isAdmin}`)
       if (!authStore.isAdmin) {
         log.warn('admin access required — redirecting to /unauthorised')
-        return next('/unauthorised')
+        return '/unauthorised'
       }
     } else {
       log.debug(`viewer check — userRoles=${JSON.stringify(userRoles)} pass=${authStore.isViewer}`)
       if (!authStore.isViewer) {
         log.warn('access denied (no viewer or admin role) — redirecting to /unauthorised')
-        return next('/unauthorised')
+        return '/unauthorised'
       }
     }
   }
@@ -78,10 +80,10 @@ router.beforeEach((to, _from, next) => {
   // Authenticated users have no reason to sit on the login screen.
   if (to.name === 'login' && authStore.isAuthenticated) {
     log.debug('authenticated user on login page — redirecting to /')
-    return next('/')
+    return '/'
   }
 
-  next()
+  return true
 })
 
 export default router

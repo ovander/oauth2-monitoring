@@ -13,6 +13,12 @@ All notable changes to the Socrate monitoring console are documented here. Forma
   `@primeuix/styled` 0.7, a mismatch the unit tests would not catch. They move with the planned
   PrimeVue 5 migration.
 
+- The router's navigation guard returns its decision instead of calling the `next()` callback,
+  which vue-router 5 deprecates (`VUE_ROUTER_R0025`) ahead of removing it. Same behaviour: sign-in
+  required for console routes, the admin-only routes refuse viewers, a user without a console
+  role lands on `/unauthorised`. `src/__tests__/unit/router.test.ts` covers each on the real
+  router; nothing tested the guard before.
+
 ## [1.3.3] - 2026-12-16
 
 Maintenance release: pinia 4, vite 8, vitest 5, and the BFF on backendkit v1.30.0 (logrus 1.10.2).
