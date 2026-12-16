@@ -18,11 +18,11 @@
     "date-fns": "^4.4.0",
     "loglevel": "^1.9.2",
     "pinia": "^4.1.0",
-    "primeicons": "^7.0.0",
+    "primeicons": "^8.1.0",
     "primevue": "^4.5.5",
     "vue": "^3.5.47",
     "vue-chartjs": "^5.3.7",
-    "vue-router": "^4.6.4"
+    "vue-router": "^5.7.1"
   },
   "devDependencies": {
     "@pinia/testing": "^1.0.3",
@@ -33,7 +33,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
-    "jsdom": "^31.2.0",
+    "jsdom": "^31.3.0",
     "tailwindcss": "^4.1.18",
     "typescript": "~5.9.3",
     "vite": "^8.4.2",
