@@ -6,6 +6,12 @@ All notable changes to the Socrate monitoring console are documented here. Forma
 
 ## [Unreleased]
 
+### Changed
+
+- **vitest 5 and `@vitest/coverage-v8` 5, together.** coverage-v8 pins the exact vitest version as a
+  peer, so Dependabot's vitest-only update (#92) failed `npm ci` with `ERESOLVE`. Test tooling only;
+  the same 104 tests pass and coverage is unchanged.
+
 ## [1.3.2] - 2026-12-14
 
 Maintenance release: this week's dependency updates and Dependabot. **Deploy notes:** rebuild and
