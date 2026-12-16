@@ -6,6 +6,13 @@ All notable changes to the Socrate monitoring console are documented here. Forma
 
 ## [Unreleased]
 
+### Changed
+
+- Dependabot also holds major updates of the `@primeuix/*` theme packages, with PrimeVue's:
+  `@primeuix/themes` 3 (#100) is built on `@primeuix/styled` 1, while PrimeVue 4 uses
+  `@primeuix/styled` 0.7, a mismatch the unit tests would not catch. They move with the planned
+  PrimeVue 5 migration.
+
 ## [1.3.3] - 2026-12-16
 
 Maintenance release: pinia 4, vite 8, vitest 5, and the BFF on backendkit v1.30.0 (logrus 1.10.2).
