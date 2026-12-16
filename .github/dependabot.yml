@@ -34,10 +34,13 @@ updates:
         update-types: [minor, patch]
     ignore:
       # PrimeVue 5 is a migration (components, theming), not a version bump: it is planned and
-      # done by hand. Minor and patch updates still come.
+      # done by hand. Minor and patch updates still come. The @primeuix theme packages move with
+      # it: @primeuix/themes 3 is built on @primeuix/styled 1, PrimeVue 4 on @primeuix/styled 0.7.
       - dependency-name: "primevue"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@primevue/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@primeuix/*"
         update-types: ["version-update:semver-major"]
       # TypeScript 7 (the native compiler) is not yet supported by vue-tsc, and @types/node
       # moves with the Node major the console runs on: both move by hand.
