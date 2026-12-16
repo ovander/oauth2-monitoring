@@ -6,7 +6,16 @@ All notable changes to the Socrate monitoring console are documented here. Forma
 
 ## [Unreleased]
 
+## [1.3.4] - 2026-12-16
+
+Maintenance release: vue-router 5 with the navigation guard returning its decision (same
+behaviour, now covered by a router test), and primeicons 8. **Deploy notes:** rebuild and redeploy
+the SPA and the BFF. No environment variable, Caddy or CSP change; works with any Socrate v1.x.
+
 ### Changed
+
+- **Dependencies.** vue-router 5.7.1 (#102), primeicons 8.1.0 (#101: icons added, none removed;
+  every icon the console uses is still there) and jsdom 31.3.0 for the tests (#107).
 
 - Dependabot also holds major updates of the `@primeuix/*` theme packages, with PrimeVue's:
   `@primeuix/themes` 3 (#100) is built on `@primeuix/styled` 1, while PrimeVue 4 uses
