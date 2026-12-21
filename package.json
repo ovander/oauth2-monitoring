@@ -20,9 +20,9 @@
     "pinia": "^4.1.0",
     "primeicons": "^8.1.0",
     "primevue": "^4.5.5",
-    "vue": "^3.5.47",
+    "vue": "^3.5.48",
     "vue-chartjs": "^5.3.7",
-    "vue-router": "^5.7.1"
+    "vue-router": "^5.7.6"
   },
   "devDependencies": {
     "@pinia/testing": "^1.0.3",
