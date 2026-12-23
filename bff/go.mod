@@ -8,7 +8,7 @@ go 1.27.5
 
 require (
 	github.com/jackc/pgx/v5 v5.13.0
-	github.com/ovander/backendkit v1.30.0
+	github.com/ovander/backendkit v1.32.1
 )
 
 require (
