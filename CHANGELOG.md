@@ -6,6 +6,13 @@ All notable changes to the Socrate monitoring console are documented here. Forma
 
 ## [Unreleased]
 
+### Changed
+
+- **The BFF is on backendkit v1.32.1** (from v1.30.0). No code change and no behaviour change: what
+  changed since v1.30.0 is in packages the BFF does not use (`jwtauth`, its `ScopeGuard` and its
+  cold-start JWKS fix) or is opt-in (`bff.CookieConfig.Lax`, not set: the session cookie stays
+  `SameSite=Strict`). No other module moves.
+
 ## [1.3.4] - 2026-12-16
 
 Maintenance release: vue-router 5 with the navigation guard returning its decision (same
