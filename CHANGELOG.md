@@ -6,7 +6,17 @@ All notable changes to the Socrate monitoring console are documented here. Forma
 
 ## [Unreleased]
 
+## [1.3.5] - 2026-12-25
+
+Maintenance release: patch updates of `vue`, `vue-router` and `pinia`, development tooling
+(`@pinia/testing` 2), and the BFF on backendkit v1.32.1. **Deploy notes:** rebuild and redeploy the
+SPA and the BFF. No environment variable, Caddy or CSP change; works with any Socrate v1.x.
+
 ### Changed
+
+- **Dependencies.** `vue` 3.5.48 and `vue-router` 5.7.6 (#111), `pinia` 4.1.1 (#110), and for the
+  tests and build `@pinia/testing` 2.0.3 (#113, a major: it requires `pinia` 4.1.1, which this
+  release has), `vite` 8.4.4, `@vitejs/plugin-vue` 6.1.2 and `vue-tsc` 3.4.3 (#112).
 
 - **The BFF is on backendkit v1.32.1** (from v1.30.0). No code change and no behaviour change: what
   changed since v1.30.0 is in packages the BFF does not use (`jwtauth`, its `ScopeGuard` and its
