@@ -198,10 +198,10 @@ The shipped Socrate version is written to `deploy/_artifacts/SOCRATE_VERSION`.
 
 ```bash
 git fetch --tags && git -C ../go-oauth2 fetch --tags
-VPS_HOST=deploy@host.example.com SOCRATE_REF=v1.16.3 ./deploy/scripts/push.sh v1.3.4
+VPS_HOST=deploy@host.example.com SOCRATE_REF=v1.16.5 ./deploy/scripts/push.sh v1.3.5
 
 # Build only, without shipping:
-SOCRATE_REF=v1.16.3 ./deploy/scripts/build.sh v1.3.4
+SOCRATE_REF=v1.16.5 ./deploy/scripts/build.sh v1.3.5
 ```
 
 Enable the services on the first deploy:
@@ -219,7 +219,7 @@ console together from one set of tags to the next. From a folder holding the thr
 (`go-oauth2`, `oauth2-admin`, `oauth2-monitoring`):
 
 ```bash
-bash go-oauth2/deploy/release-kit/socrate-release.sh v1.16.3 v1.7.8 v1.3.4   # <socrate> <admin> <monitoring>
+bash go-oauth2/deploy/release-kit/socrate-release.sh v1.16.5 v1.7.9 v1.3.5   # <socrate> <admin> <monitoring>
 ```
 
 It builds each tag in a throwaway worktree into one checksummed bundle, which carries this
